@@ -4,6 +4,8 @@ How do particles that push each other away arrange on a sphere or a torus? This 
 
 It is a new version of the **[Thomson Applet](https://github.com/ccecka/Thomson) by Cris Cecka**, which was written in Java. Browsers do not run Java any more, so the engine has been written anew in C++ and compiled to WebAssembly. The methods, the way to change a crystal with the mouse, the colours of the defects and many of the things to try come from the original.
 
+**Try it:** <https://sknepneklab.github.io/WebThomson/>. Everything runs in your browser; nothing has to be installed.
+
 ## What it does
 
 - **Surfaces:** a sphere, and a torus of any thickness.
