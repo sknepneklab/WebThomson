@@ -175,13 +175,18 @@ export function panels(app) {
         ['Smallest distance', now((s) => s.closest.toFixed(6))], ['Distance in a perfect lattice', now((s) => s.spacing.toFixed(6))], ['Covered by discs of that size', now((s) => `${(100 * s.covered).toFixed(2)}%`)],
       ]), help('Forces along the surface, in units of the force between two neighbours.')));
 
+    // Filled at once, because no new frame comes while the run is paused
+    const show = (element, refresh) => {
+      app.shownGraphs.add({ element, refresh });
+      refresh();
+    };
     const bars = histogram(app), { view } = app.scene, shown = QUANTITIES[view.skin] ?? QUANTITIES[view.colour];
     panel.append(h('section', { class: 'panel-section' }, h('h2', {}, `Distribution: ${(shown?.label ?? 'nothing chosen').toLowerCase()}`), shown ? bars.element : help('Colour the particles or the surface by a quantity on the Display tab to see how it is distributed.')));
-    if (shown) app.shownGraphs.add({ element: bars.element, refresh: () => bars.fill() });
+    if (shown) show(bars.element, () => bars.fill());
     for (const [, spec] of graphsFor(app.scene)) {
       const graph = spec.make();
       panel.append(h('section', { class: 'panel-section' }, h('h2', {}, spec.label), graph.element, graphKey(spec)));
-      app.shownGraphs.add({ element: graph.element, refresh: () => spec.fill(graph, app) });
+      show(graph.element, () => spec.fill(graph, app));
     }
   }
 
